@@ -1,0 +1,35 @@
+name: Salesforce Deploy
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "salesforce/**"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Salesforce CLI
+        run: npm install -g @salesforce/cli
+
+      - name: Authenticate to Salesforce
+        env:
+          SFDX_AUTH_URL: ${{ secrets.SFDX_AUTH_URL }}
+        run: |
+          AUTH_FILE=$(mktemp)
+          printf '%s\n' "$SFDX_AUTH_URL" > "$AUTH_FILE"
+          sf org login sfdx-url --sfdx-url-file "$AUTH_FILE" --set-default
+          rm -f "$AUTH_FILE"
+
+      - name: Deploy source
+        run: sf project deploy start --source-dir salesforce/churn/force-app
