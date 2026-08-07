@@ -1,0 +1,26 @@
+# Secrets — never commit
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+**/secrets/
+
+# Salesforce
+.sfdx/
+.sf/
+.localdevserver/
+
+# MuleSoft
+target/
+*.jar
+mule-artifact.json.bak
+
+# AWS
+.aws-sam/
+cdk.out/
+*.tfvars
+
+# Node & OS
+node_modules/
+.DS_Store
